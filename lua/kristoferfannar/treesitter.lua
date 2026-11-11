@@ -43,6 +43,6 @@ require("nvim-treesitter").setup({
 
 -- this sucks
 vim.api.nvim_create_autocmd('FileType', {
-  pattern = { 'python' },
+  pattern = { 'python', "rust", "go" },
   callback = function() vim.treesitter.start() end,
 })

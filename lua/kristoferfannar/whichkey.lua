@@ -182,7 +182,8 @@ wk.add({
 	{ "<leader>l", group = "lsp", remap = false },
 	{
 		"<leader>lf",
-		"<cmd>lua vim.lsp.buf.format { async = true}<cr>",
+		-- "<cmd>lua vim.lsp.buf.format { async = true }<cr>",
+		"<cmd>lua vim.lsp.buf.format { async = true, filter = function(c) return c.name == 'null-ls' end }<cr>",
 		desc = "Format file",
 		remap = false,
 	},
@@ -233,6 +234,10 @@ vim.api.nvim_create_autocmd("TextYankPost", {
 		vim.highlight.on_yank({ higroup = "IncSearch", timeout = 250 })
 	end,
 })
+
+-- normal mode remaps
+vim.keymap.set("n", "J", "<C-e>", { silent = true })
+vim.keymap.set("n", "K", "<C-y>", { silent = true })
 
 -- visual mode remaps
 vim.keymap.set("v", "J", ":m '>+1<CR>gv=gv", { silent = true })

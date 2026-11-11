@@ -1,4 +1,18 @@
 local none_ls = require("null-ls")
+local h = require("null-ls.helpers")
+
+-- none-ls dropped its built-in rustfmt source, so register our own
+local rustfmt = h.make_builtin({
+	name = "rustfmt",
+	method = none_ls.methods.FORMATTING,
+	filetypes = { "rust" },
+	generator_opts = {
+		command = "rustfmt",
+		args = { "--emit=stdout", "--edition=2021" },
+		to_stdin = true,
+	},
+	factory = h.formatter_factory,
+})
 
 none_ls.setup({
 	sources = {
@@ -13,6 +27,7 @@ none_ls.setup({
 			filetypes = { "markdown", "html" },
 		}),
 		none_ls.builtins.formatting.black, -- python
+		rustfmt, -- rust
 
 		-- format ubpf repo with clang-format-11
 		none_ls.builtins.formatting.clang_format.with({

@@ -27,19 +27,30 @@ local servers = {
 		},
 	},
 	gopls = {},
-	-- ts_ls = {
-	-- 	filetypes = { "javascript" },
-	-- },
+	ts_ls = {
+		-- filetypes = { "javascript" },
+		on_attach = function(client)
+			client.server_capabilities.documentFormattingProvider = false
+			client.server_capabilities.documentRangeFormattingProvider = false
+			client.resolved_capabilities.document_formatting = false
+			client.resolved_capabilities.document_range_formatting = false
+			client.capabilities.document_formatting = false
+		end,
+	},
 	bashls = {},
 	rust_analyzer = {
 		cmd = {
-			"rustup",
-			"run",
-			"stable",
 			"rust-analyzer",
 		},
 	},
-	pyright = {},
+	pyright = {
+		-- settings = {
+		-- 	python = {
+		-- 		pythonPath = "/Users/kristoferfannar/Desktop/columbia/3rd/TA/4444/2/birthday_cake/.venv/bin/python3",
+		-- 		-- pythonPath = "/Users/kristoferfannar/Desktop/columbia/3rd/TA/4444/2/slackbot/.venv/bin/python3",
+		-- 	},
+		-- },
+	},
 	emmet_ls = {
 		filetypes = { "html" },
 	},
@@ -81,7 +92,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
 		-- Jump to the definition of the word under your cursor.
 		--  To jump back, press <C-t>.
 		map("gd", require("telescope.builtin").lsp_definitions, "[G]oto [D]efinition")
-		map("K", vim.lsp.buf.hover, "Hover")
+		map("<leader>lh", vim.lsp.buf.hover, "Hover")
 
 		-- The following two autocommands are used to highlight references of the
 		-- word under your cursor when your cursor rests there for a little while.

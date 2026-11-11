@@ -1,8 +1,6 @@
 local capabilities = vim.lsp.protocol.make_client_capabilities()
+capabilities.textDocument.completion.completionItem.snippetSupport = true
 local InlayHighlight = require("kristoferfannar.colorscheme")
-
--- add capabilities from cmp_nvim
-capabilities = vim.tbl_deep_extend("force", capabilities, require("cmp_nvim_lsp").default_capabilities())
 
 local servers = {
 	lua_ls = {
@@ -27,16 +25,8 @@ local servers = {
 		},
 	},
 	gopls = {},
-	ts_ls = {
-		-- filetypes = { "javascript" },
-		on_attach = function(client)
-			client.server_capabilities.documentFormattingProvider = false
-			client.server_capabilities.documentRangeFormattingProvider = false
-			client.resolved_capabilities.document_formatting = false
-			client.resolved_capabilities.document_range_formatting = false
-			client.capabilities.document_formatting = false
-		end,
-	},
+	-- formatting is handled by null-ls; see the <leader>lf keymap filter
+	ts_ls = {},
 	bashls = {},
 	rust_analyzer = {
 		cmd = {
@@ -88,6 +78,9 @@ vim.api.nvim_create_autocmd("LspAttach", {
 		if cli ~= nil and cli.server_capabilities.inlayHintProvider then
 			vim.lsp.inlay_hint.enable(true, { bufno = event.buf })
 			InlayHighlight()
+		end
+		if cli ~= nil and cli.server_capabilities.completionProvider then
+			vim.lsp.completion.enable(true, cli.id, event.buf, { autotrigger = true })
 		end
 		-- Jump to the definition of the word under your cursor.
 		--  To jump back, press <C-t>.
@@ -166,16 +159,12 @@ end
 require("mason").setup()
 require("mason-lspconfig").setup({
 	ensure_installed = vim.tbl_keys(servers or {}),
-	handlers = {
-		function(server_name)
-			local server = servers[server_name]
-			-- only add explicitly defined servers
-			if not server then
-				return
-			end
-			-- extend capabilities with cmp_nvim from above
-			server.capabilities = vim.tbl_deep_extend("force", {}, capabilities, server.capabilities or {})
-			require("lspconfig")[server_name].setup(server)
-		end,
-	},
+	automatic_enable = false,
 })
+
+for server_name, server in pairs(servers) do
+	server.capabilities = vim.tbl_deep_extend("force", {}, capabilities, server.capabilities or {})
+	vim.lsp.config(server_name, server)
+end
+
+vim.lsp.enable(vim.tbl_keys(servers))

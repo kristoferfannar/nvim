@@ -25,14 +25,6 @@ vim.pack.add({
 	"https://github.com/rafamadriz/friendly-snippets",
 	"https://github.com/L3MON4D3/LuaSnip",
 
-	"https://github.com/hrsh7th/nvim-cmp", -- Autocompletion plugin
-	"https://github.com/hrsh7th/cmp-buffer", -- Autocompletion source
-	"https://github.com/hrsh7th/cmp-path", -- Autocompletion source
-	"https://github.com/hrsh7th/cmp-nvim-lsp", -- Autocompletion source
-	"https://github.com/hrsh7th/cmp-nvim-lua", -- Autocompletion source
-	"https://github.com/hrsh7th/cmp-cmdline", -- Autocompletion source
-	"https://github.com/saadparwaiz1/cmp_luasnip", -- Snippets src for nvim-cmp
-	"https://github.com/onsails/lspkind.nvim",
 	"https://github.com/stevearc/oil.nvim",
 	{ src = "https://github.com/nvim-treesitter/nvim-treesitter", version = "main" },
 	"https://github.com/nvim-tree/nvim-web-devicons",

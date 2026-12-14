@@ -7,23 +7,18 @@ vim.keymap.set("i", "<C-f>", function()
 	vim.lsp.completion.get()
 end, { desc = "Trigger LSP completion" })
 
-vim.keymap.set("i", "<Tab>", function()
+vim.keymap.set("i", "<C-j>", function()
 	if vim.fn.pumvisible() == 1 then
 		return "<C-n>"
 	end
-	return "<Tab>"
+	return "<C-j>"
 end, { expr = true })
 
-vim.keymap.set("i", "<S-Tab>", function()
+vim.keymap.set("i", "<C-k>", function()
 	if vim.fn.pumvisible() == 1 then
 		return "<C-p>"
 	end
-	return "<S-Tab>"
+	return "<C-k>"
 end, { expr = true })
 
-vim.keymap.set("i", "<CR>", function()
-	if vim.fn.pumvisible() == 1 then
-		return "<C-y>"
-	end
-	return "<CR>"
-end, { expr = true })
+-- <C-y> already confirms the selected completion natively, no mapping needed

@@ -38,9 +38,6 @@ vim.pack.add({
 	"https://github.com/tpope/vim-fugitive",
 	"https://github.com/sodapopcan/vim-twiggy", -- improved git branch view
 
-	-- Commenting
-	"https://github.com/numToStr/Comment.nvim",
-
 	"https://github.com/nvim-lualine/lualine.nvim",
 	"https://github.com/folke/neodev.nvim", -- for vim.api autocompletion within lua
 	"https://github.com/lewis6991/gitsigns.nvim", -- for git decorations

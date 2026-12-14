@@ -27,6 +27,7 @@ none_ls.setup({
 			filetypes = { "markdown", "html" },
 		}),
 		none_ls.builtins.formatting.black, -- python
+		none_ls.builtins.formatting.goimports, -- go
 		rustfmt, -- rust
 
 		-- format ubpf repo with clang-format-11

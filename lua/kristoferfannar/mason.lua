@@ -24,7 +24,9 @@ local servers = {
 			"/opt/homebrew/opt/llvm/bin/clangd",
 		},
 	},
-	gopls = {},
+	gopls = {
+		root_markers = { "go.work", "go.mod", ".git" },
+	},
 	-- formatting is handled by null-ls; see the <leader>lf keymap filter
 	ts_ls = {},
 	bashls = {},

@@ -8,7 +8,7 @@ local wk = require("which-key")
 local function create_new_tab()
 	vim.cmd("tablast")
 	vim.cmd("tabnew")
-	vim.cmd("Oil")
+	require("mini.files").open()
 end
 
 wk.add({
@@ -108,7 +108,9 @@ wk.add({
 	{ "<leader>f", group = "files", remap = false },
 	{
 		"<leader>fe",
-		":Oil --float<cr>",
+		function()
+			require("mini.files").open()
+		end,
 		desc = "File explorer",
 		remap = false,
 	},

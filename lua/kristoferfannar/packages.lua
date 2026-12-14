@@ -25,7 +25,7 @@ vim.pack.add({
 	"https://github.com/rafamadriz/friendly-snippets",
 	"https://github.com/L3MON4D3/LuaSnip",
 
-	"https://github.com/stevearc/oil.nvim",
+	"https://github.com/echasnovski/mini.nvim",
 	{ src = "https://github.com/nvim-treesitter/nvim-treesitter", version = "main" },
 	"https://github.com/nvim-tree/nvim-web-devicons",
 
@@ -54,7 +54,7 @@ vim.pack.add({
 	"https://github.com/lsig/messenger.nvim",
 	"https://github.com/lervag/vimtex",
 	{ src = "https://github.com/MeanderingProgrammer/markdown.nvim", name = "render-markdown" },
-	"https://github.com/norcalli/nvim-colorizer.lua",
+	"https://github.com/catgoose/nvim-colorizer.lua",
 	"https://github.com/aznhe21/actions-preview.nvim",
 	"https://github.com/petertriho/nvim-scrollbar",
 })
